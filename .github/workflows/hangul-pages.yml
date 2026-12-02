@@ -18,8 +18,13 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
-      - run: pip install sherpa-onnx==1.12.20 soundfile
+          python-version: '3.12'
+      - name: Install compatible Korean speech dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install --retries 5 sherpa-onnx==1.12.26 soundfile
+          python -c "import sherpa_onnx, soundfile; print('Speech dependencies ready')"
+          ffmpeg -version
       - name: Download Korean voice model
         run: |
           mkdir voice-model
